@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City GPS AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="logo-mark">◈</div>
+      <div class="header-titles">
+        <h1>CITY GPS AI</h1>
+        <p>Intelligent Pathfinding Visualizer &amp; Algorithm Comparator</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-dot" id="status-dot"></div>
+      <span class="status-text" id="status-text">READY</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="content-wrapper">
+
+    <!-- LEFT CONTROL PANEL -->
+    <aside id="left-panel">
+
+      <!-- Mode Toggle -->
+      <div class="panel-section">
+        <div class="section-label">// MODE</div>
+        <div class="mode-selector">
+          <button id="btn-single-mode" class="active">Single Run</button>
+          <button id="btn-compare-mode">Compare All</button>
+        </div>
+      </div>
+
+      <!-- Algorithm Controls (Single Run only) -->
+      <div id="single-run-controls" class="panel-section">
+        <div class="section-label">// ALGORITHM</div>
+        <select id="algo-select">
+          <option value="bfs">BFS — Breadth-First Search</option>
+          <option value="dfs">DFS — Depth-First Search</option>
+          <option value="ucs">UCS — Uniform Cost Search</option>
+          <option value="astar">A* — A-Star</option>
+          <option value="greedy">Greedy — Best-First</option>
+          <option value="dls">DLS — Depth-Limited Search</option>
+          <option value="ids">IDS — Iterative Deepening</option>
+        </select>
+
+        <div id="algo-info-card" class="info-card">
+          <div class="info-card-name">BFS</div>
+          <div class="info-card-row">
+            <span class="info-label">STRUCTURE</span>
+            <span class="info-value" id="ic-struct">Queue (FIFO)</span>
+          </div>
+          <div class="info-card-row">
+            <span class="info-label">OPTIMAL</span>
+            <span class="info-value optimal-yes" id="ic-opt">Yes (by steps)</span>
+          </div>
+          <div class="info-card-desc" id="ic-desc">
+            Explores level by level. Guarantees shortest path by number of steps.
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="panel-section">
+        <div class="action-buttons">
+          <button id="btn-start" disabled>▶ START</button>
+          <button id="btn-reset">↺ RESET</button>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="panel-section">
+        <div class="section-label">// LEGEND</div>
+        <div class="legend">
+          <div class="legend-item">
+            <div class="color-box" style="background:#2a3f6f;"></div>
+            <span>Road — walkable</span>
+          </div>
+          <div class="legend-item">
+            <div class="color-box" style="background:#1a2540; border:1px solid #2a3f6f;"></div>
+            <span>Building — blocked</span>
+          </div>
+          <div class="legend-item">
+            <div class="color-box" style="background:#00e676; box-shadow:0 0 6px #00e676;"></div>
+            <span>Start node</span>
+          </div>
+          <div class="legend-item">
+            <div class="color-box" style="background:#e040fb; box-shadow:0 0 6px #e040fb;"></div>
+            <span>Goal node</span>
+          </div>
+          <div class="legend-item">
+            <div class="color-box" style="background:#0097a7;"></div>
+            <span>Visited / explored</span>
+          </div>
+          <div class="legend-item">
+            <div class="color-box" style="background:#ffb300; box-shadow:0 0 6px #ffb300;"></div>
+            <span>Final path</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructions -->
+      <div class="panel-section">
+        <div class="section-label">// INSTRUCTIONS</div>
+        <div class="instructions">
+          <div class="instr-step"><span class="instr-num">01</span> Click any road cell → sets <span class="instr-green">START</span></div>
+          <div class="instr-step"><span class="instr-num">02</span> Click another road cell → sets <span class="instr-magenta">GOAL</span></div>
+          <div class="instr-step"><span class="instr-num">03</span> Choose algorithm or Compare All</div>
+          <div class="instr-step"><span class="instr-num">04</span> Press START to run</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAP GRID -->
+    <section id="grid-wrapper">
+      <div id="grid-label">ODESA CITY MAP — 30×30</div>
+      <div id="grid-container"></div>
+    </section>
+
+  </main>
+
+  <!-- OUTPUT PANEL -->
+  <footer id="output-panel">
+    <p class="placeholder-text">▸ Select start &amp; goal nodes, then run an algorithm</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
